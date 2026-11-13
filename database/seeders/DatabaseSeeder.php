@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->create([
             $this->call([
+                UserSeeder::class,
                 PatientSeeder::class,
                 PoliSeeder::class,
                 DoctorSeeder::class,
