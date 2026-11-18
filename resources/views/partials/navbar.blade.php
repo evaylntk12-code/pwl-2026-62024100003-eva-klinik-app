@@ -19,7 +19,9 @@
                         style="width: 2rem; height: 2rem"
                         alt="Foto profil"
                     />
-                    <span class="d-none d-md-inline">{{ Auth::user()->name }}</span>
+                    <span class="d-none d-md-inline">
+                        {{ Auth::user()->name }} ({{ Auth::user()->role_label }})
+                    </span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end">
                     <li>

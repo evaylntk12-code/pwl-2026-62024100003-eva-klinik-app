@@ -22,6 +22,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -45,5 +46,24 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Cek apakah role user termasuk salah satu role yang diberikan
+    public function hasRole(string ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
+    // Label role yang enak dibaca (dipakai di navbar)
+    public function getRoleLabelAttribute(): string
+    {
+        return match ($this->role) {
+            'admin'        => 'Admin',
+            'registration' => 'Petugas Pendaftaran',
+            'doctor'       => 'Dokter',
+            'pharmacist'   => 'Apoteker',
+            'cashier'      => 'Kasir',
+            default        => ucfirst((string) $this->role),
+        };
     }
 }
