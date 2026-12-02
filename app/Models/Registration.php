@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Registration extends Model
 {
@@ -14,13 +16,21 @@ class Registration extends Model
         'status',
     ];
 
-    public function patient()
+    // Satu pendaftaran milik satu pasien
+    public function patient(): BelongsTo
     {
         return $this->belongsTo(Patient::class);
     }
 
-    public function doctor()
+    // Satu pendaftaran ditujukan ke satu dokter
+    public function doctor(): BelongsTo
     {
         return $this->belongsTo(Doctor::class);
+    }
+
+    // Satu pendaftaran punya satu antrean
+    public function queue(): HasOne
+    {
+        return $this->hasOne(Queue::class);
     }
 }

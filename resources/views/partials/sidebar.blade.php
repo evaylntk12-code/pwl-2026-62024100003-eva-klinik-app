@@ -21,18 +21,22 @@
                     </a>
                 </li>
 
-                {{-- Pasien dan Pendaftaran: admin, registration --}}
+                {{-- Pasien: admin, registration --}}
                 @if (Auth::user()->hasRole('admin', 'registration'))
                     <li class="nav-item">
                         <a href="{{ route('pasien.index') }}"
-                           class="nav-link {{ request()->routeIs('pasien.*') ? 'active' : '' }}">
+                        class="nav-link {{ request()->routeIs('pasien.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-people"></i>
                             <p>Pasien</p>
                         </a>
                     </li>
+                @endif
+
+                {{-- Pendaftaran: admin, registration, doctor --}}
+                @if (Auth::user()->hasRole('admin', 'registration', 'doctor'))
                     <li class="nav-item">
                         <a href="{{ route('pendaftaran.index') }}"
-                           class="nav-link {{ request()->routeIs('pendaftaran.*') ? 'active' : '' }}">
+                        class="nav-link {{ request()->routeIs('pendaftaran.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-clipboard-check"></i>
                             <p>Pendaftaran</p>
                         </a>

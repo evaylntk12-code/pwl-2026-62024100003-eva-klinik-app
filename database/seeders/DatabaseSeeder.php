@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
                 PoliSeeder::class,
                 DoctorSeeder::class,
                 RegistrationSeeder::class,
+                QueueSeeder::class,
             ]),
         ]);
     }
